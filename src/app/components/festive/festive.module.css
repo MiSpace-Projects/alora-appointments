@@ -54,12 +54,6 @@
   display: none;
 }
 
-.lightsDesktop {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .baublesDesktop {
   position: absolute;
   top: 0;
@@ -69,15 +63,8 @@
   overflow: visible;
 }
 
-.lightsMobile,
 .baublesMobile {
   display: none;
-}
-
-.wire {
-  fill: none;
-  stroke: #3a3a3a;
-  stroke-width: 1.5;
 }
 
 .string {
@@ -85,38 +72,13 @@
   stroke-width: 1;
 }
 
-.socket {
-  fill: #555555;
-}
-
 .paleBauble {
   stroke: #cccccc;
   stroke-width: 1;
 }
 
-:global([data-theme='dark']) .wire {
-  stroke: #8a8a8a;
-}
-
 :global([data-theme='dark']) .string {
   stroke: #bbbbbb;
-}
-
-.glow {
-  opacity: 0.22;
-  animation: twinkle 2.6s ease-in-out infinite alternate;
-}
-
-:global([data-theme='dark']) .glow {
-  opacity: 0.4;
-}
-
-g:nth-of-type(3n) > .glow {
-  animation-delay: -0.9s;
-}
-
-g:nth-of-type(3n + 1) > .glow {
-  animation-delay: -1.7s;
 }
 
 .sway {
@@ -135,16 +97,6 @@ g:nth-child(3n) > .sway {
   animation-delay: -2.1s;
 }
 
-@keyframes twinkle {
-  from {
-    opacity: 0.12;
-  }
-
-  to {
-    opacity: 0.5;
-  }
-}
-
 @keyframes sway {
   from {
     transform: rotate(-3deg);
@@ -160,15 +112,8 @@ g:nth-child(3n) > .sway {
     z-index: 0;
   }
 
-  .lightsDesktop,
   .baublesDesktop {
     display: none;
-  }
-
-  .lightsMobile {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   .baublesMobile {
@@ -193,7 +138,6 @@ g:nth-child(3n) > .sway {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow,
   .sway {
     animation: none;
   }
