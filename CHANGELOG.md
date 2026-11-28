@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (2026-11-28)
+
+### Festive season
+
+- Festive mode now runs from 28 November to 26 December, in South African time.
+- Home page welcome: a big Santa hat on the "Alora" title and baubles in red, sand, brown and cream hanging over the hero. They leave on a visitor's first scroll and stay gone for the rest of that visit.
+- On every page: a red ribbon under the navbar ("Festive season at Alora · Book your December look early") linking to booking, red Book Now buttons and a red hero label.
+- Faint snow drifting down from the navbar on every page.
+- Visitors whose device asks for less motion get no swaying, exit animation or snow.
+
 ## 0.1.1 (2026-11-28)
 
 ### Rewards
