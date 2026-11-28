@@ -1,64 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import {
-  DESKTOP_BAUBLES,
-  lightString,
-  MOBILE_BAUBLES,
-  type Bauble,
-  type Bulb,
-} from './decorGeometry';
+import { DESKTOP_BAUBLES, MOBILE_BAUBLES, type Bauble } from './decorGeometry';
 import styles from './festive.module.css';
 
 export const FESTIVE_DECOR_KEY = 'alora-festive-decor';
 const DISMISS_AFTER_PX = 24;
 const LEAVE_MS = 700;
-
-const DESKTOP_LIGHTS = lightString(1200, 3, 34, 56);
-const MOBILE_LIGHTS = lightString(400, 2, 16, 40);
-
-function Lights({
-  wires,
-  bulbs,
-  width,
-  height,
-  className,
-}: {
-  wires: string[];
-  bulbs: Bulb[];
-  width: number;
-  height: number;
-  className: string;
-}) {
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={className} focusable="false">
-      <defs>
-        <filter id={`${className}-glow`} x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
-      </defs>
-      {wires.map((d) => (
-        <path key={d} d={d} className={styles.wire} />
-      ))}
-      {bulbs.map((bulb) => (
-        <g
-          key={`${bulb.x}-${bulb.y}`}
-          transform={`translate(${bulb.x} ${bulb.y + 3}) rotate(${bulb.angle})`}
-        >
-          <circle
-            r="15"
-            cy="9"
-            fill={bulb.color}
-            className={styles.glow}
-            filter={`url(#${className}-glow)`}
-          />
-          <rect x="-3.5" y="-3" width="7" height="6" rx="1" className={styles.socket} />
-          <ellipse cy="9" rx="6" ry="9" fill={bulb.color} />
-        </g>
-      ))}
-    </svg>
-  );
-}
 
 function Baubles({
   baubles,
@@ -142,8 +90,6 @@ export function FestiveDecor() {
 
   return (
     <div className={styles.decor} aria-hidden="true">
-      <Lights {...DESKTOP_LIGHTS} width={1200} height={90} className={styles.lightsDesktop} />
-      <Lights {...MOBILE_LIGHTS} width={400} height={56} className={styles.lightsMobile} />
       <Baubles
         baubles={DESKTOP_BAUBLES}
         width={600}
