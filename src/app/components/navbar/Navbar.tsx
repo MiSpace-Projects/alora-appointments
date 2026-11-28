@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { getInitials } from '@/lib/format';
 import { BrandLogo } from '../brand/BrandLogo';
 import { FestiveRibbon } from '../festive/FestiveRibbon';
+import { FestiveSnow } from '../festive/FestiveSnow';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -173,6 +174,7 @@ export default function Navbar() {
         </div>
       </div>
       <FestiveRibbon />
+      <FestiveSnow />
     </header>
   );
 }
