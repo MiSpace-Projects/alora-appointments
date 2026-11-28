@@ -374,3 +374,8 @@
     animation: none;
   }
 }
+
+:global(html[data-festive='true']) .navCta {
+  background: #a8231c;
+  color: #f4efe8;
+}

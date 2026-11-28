@@ -17,6 +17,10 @@
   color-scheme: light;
 }
 
+:root[data-festive='true'] {
+  --navbar-height: 108px;
+}
+
 [data-theme='dark'] {
   --background: #000;
   --foreground: #ededed;
@@ -74,6 +78,10 @@ main {
 @media (max-width: 768px) {
   :root {
     --navbar-height: 64px;
+  }
+
+  :root[data-festive='true'] {
+    --navbar-height: 100px;
   }
 
   .app-content {

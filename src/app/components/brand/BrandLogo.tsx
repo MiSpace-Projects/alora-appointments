@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { HatShapes } from '../festive/FestiveHat';
 import styles from './BrandLogo.module.css';
 
 export function BrandLogo({
@@ -82,16 +83,7 @@ export function BrandLogo({
       />
       <circle cx="971.5" cy="874" r="71.5" fill="#5E493C" />
       <g className={styles.hat} transform="translate(318 150) rotate(-12)" aria-hidden="true">
-        <path
-          fill="#A8231C"
-          d="M-80 -6 C-72 -96 -30 -168 52 -176 C112 -182 150 -140 150 -88 C150 -70 144 -58 136 -52 C128 -96 104 -116 80 -110 C58 -104 58 -70 72 -36 C78 -22 82 -12 80 -6 Z"
-        />
-        <path
-          fill="#7C1914"
-          d="M136 -52 C128 -96 104 -116 80 -110 C100 -128 132 -118 146 -92 C150 -80 146 -62 136 -52 Z"
-        />
-        <rect x="-96" y="-22" width="192" height="48" rx="24" fill="#F4EFE8" />
-        <circle cx="138" cy="-40" r="30" fill="#F4EFE8" />
+        <HatShapes />
       </g>
     </svg>
   );

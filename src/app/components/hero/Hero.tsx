@@ -8,6 +8,8 @@ import styles from './Hero.module.css';
 import { HeroPortrait } from './HeroPortrait';
 import { heroVariants, textBlockVariants, visualVariants } from './heroAnimations';
 import { heroActions, heroCopy } from './heroData';
+import { FestiveDecor } from '../festive/FestiveDecor';
+import { FestiveHat } from '../festive/FestiveHat';
 
 export default function Hero({ festive = false }: { festive?: boolean }) {
   return (
@@ -17,9 +19,22 @@ export default function Hero({ festive = false }: { festive?: boolean }) {
       animate="visible"
       variants={heroVariants}
     >
+      {festive && <FestiveDecor />}
       <motion.div className={styles.content} variants={textBlockVariants}>
         <p className={styles.label}>{festive ? heroCopy.festiveLabel : heroCopy.label}</p>
-        <h1 className={styles.title}>{heroCopy.title}</h1>
+        <h1 className={`${styles.title}${festive ? ` ${styles.titleFestive}` : ''}`}>
+          {festive ? (
+            <>
+              <span className={styles.titleLetter}>
+                {heroCopy.title.charAt(0)}
+                <FestiveHat className={styles.wordmarkHat} />
+              </span>
+              {heroCopy.title.slice(1)}
+            </>
+          ) : (
+            heroCopy.title
+          )}
+        </h1>
         <p className={styles.description}>{heroCopy.description}</p>
 
         <div className={styles.actions}>
