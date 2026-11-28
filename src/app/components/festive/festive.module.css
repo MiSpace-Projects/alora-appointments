@@ -1,0 +1,204 @@
+.ribbon {
+  display: none;
+}
+
+:global(html[data-festive='true']) .ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 1rem;
+  background: #a8231c;
+  color: #f4efe8;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:global(html[data-festive='true']) .ribbon:hover {
+  background: #8f1e18;
+}
+
+:global(html[data-festive='true']) .ribbon:focus-visible {
+  outline: 2px solid #f4efe8;
+  outline-offset: -4px;
+}
+
+.ribbonShort {
+  display: none;
+}
+
+.decor {
+  position: absolute;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+:global(html[data-festive-decor='leaving']) .decor {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+:global(html[data-festive-decor='off']) .decor {
+  display: none;
+}
+
+.lightsDesktop {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.baublesDesktop {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  width: 46%;
+  height: auto;
+  overflow: visible;
+}
+
+.lightsMobile,
+.baublesMobile {
+  display: none;
+}
+
+.wire {
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 1.5;
+}
+
+.string {
+  stroke: #444444;
+  stroke-width: 1;
+}
+
+.socket {
+  fill: #555555;
+}
+
+.paleBauble {
+  stroke: #cccccc;
+  stroke-width: 1;
+}
+
+:global([data-theme='dark']) .wire {
+  stroke: #8a8a8a;
+}
+
+:global([data-theme='dark']) .string {
+  stroke: #bbbbbb;
+}
+
+.glow {
+  opacity: 0.22;
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+
+:global([data-theme='dark']) .glow {
+  opacity: 0.4;
+}
+
+g:nth-of-type(3n) > .glow {
+  animation-delay: -0.9s;
+}
+
+g:nth-of-type(3n + 1) > .glow {
+  animation-delay: -1.7s;
+}
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 4.2s ease-in-out infinite alternate;
+}
+
+g:nth-child(2n) > .sway {
+  animation-duration: 5.1s;
+  animation-delay: -1.3s;
+}
+
+g:nth-child(3n) > .sway {
+  animation-duration: 3.7s;
+  animation-delay: -2.1s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.12;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .decor {
+    z-index: 0;
+  }
+
+  .lightsDesktop,
+  .baublesDesktop {
+    display: none;
+  }
+
+  .lightsMobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .baublesMobile {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .ribbonLong {
+    display: none;
+  }
+
+  .ribbonShort {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .sway {
+    animation: none;
+  }
+
+  .decor {
+    transition: none;
+  }
+}

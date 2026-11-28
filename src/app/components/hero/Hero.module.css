@@ -222,3 +222,69 @@
     transition: none;
   }
 }
+
+.titleLetter {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmarkHat {
+  position: absolute;
+  left: 0.1em;
+  top: -0.36em;
+  width: 0.6em;
+  height: auto;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.titleFestive {
+  margin-top: calc(0.75rem + 0.28em);
+  transition: margin-top 0.6s ease;
+}
+
+:global(html[data-festive-decor='leaving']) .wordmarkHat {
+  opacity: 0;
+  transform: translateY(-0.2em) rotate(-10deg);
+}
+
+:global(html[data-festive-decor='off']) .wordmarkHat {
+  display: none;
+}
+
+:global(html[data-festive-decor='off']) .titleFestive {
+  margin-top: 0.75rem;
+}
+
+:global(html[data-festive='true']) .primaryButton {
+  color: #f4efe8;
+  background: #a8231c;
+}
+
+:global(html[data-festive='true']) .label {
+  color: #a8231c;
+  opacity: 1;
+}
+
+:global(html[data-festive='true'][data-theme='dark']) .label {
+  color: #ef6a60;
+}
+
+@media (max-width: 760px) {
+  .titleFestive {
+    margin-top: 0.3em;
+  }
+
+  :global(html[data-festive-decor='off']) .titleFestive {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmarkHat,
+  .titleFestive {
+    transition: none;
+  }
+}

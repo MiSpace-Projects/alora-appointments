@@ -70,6 +70,11 @@ const themeScript = `
       }
     }
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      if (sessionStorage.getItem('alora-festive-decor') === 'off') {
+        document.documentElement.setAttribute('data-festive-decor', 'off');
+      }
+    } catch (e) {}
   })();
 `;
 
