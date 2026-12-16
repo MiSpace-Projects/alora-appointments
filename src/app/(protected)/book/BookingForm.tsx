@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch } from 'react-hook-form';
@@ -25,7 +25,9 @@ import {
   pointsValueCents,
   REDEEM_STEP_POINTS,
 } from '@/lib/rewards-core';
+import type { VoiceBookingFields } from '@/lib/voice-booking-core';
 import { createBookingAction } from './actions';
+import { VoiceBooking } from './VoiceBooking';
 import styles from './book.module.css';
 
 const openingHoursText = describeOpeningHours(bookingRules.openingHours);
@@ -52,6 +54,7 @@ interface BookingFormProps {
   preselectedServiceId?: string;
   onlinePaymentAvailable: boolean;
   pointsBalance?: number;
+  voiceBookingAvailable?: boolean;
 }
 
 type FormInput = z.input<typeof createBookingSchema>;
@@ -62,6 +65,7 @@ export function BookingForm({
   preselectedServiceId,
   onlinePaymentAvailable,
   pointsBalance = 0,
+  voiceBookingAvailable = false,
 }: BookingFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -81,6 +85,7 @@ export function BookingForm({
     handleSubmit,
     control,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm<FormInput, unknown, CreateBookingInput>({
     resolver: zodResolver(createBookingSchema),
@@ -98,6 +103,32 @@ export function BookingForm({
     if (!canPayNow) setValue('paymentMethod', 'PAY_IN_SALON');
     else if (onlinePaymentAvailable) setValue('paymentMethod', 'PAY_NOW');
   }, [canPayNow, onlinePaymentAvailable, setValue]);
+
+  const pendingServiceId = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingServiceId.current) return;
+    setValue('serviceId', pendingServiceId.current, { shouldValidate: true, shouldDirty: true });
+    pendingServiceId.current = null;
+  }, [familySlug, setValue]);
+
+  const applyVoice = (fields: VoiceBookingFields) => {
+    const service = services.find((s) => s.id === fields.serviceId);
+    if (service && service.familySlug === familySlug) {
+      setValue('serviceId', service.id, { shouldValidate: true, shouldDirty: true });
+    } else if (service) {
+      pendingServiceId.current = service.id;
+      setFamilySlug(service.familySlug);
+    }
+    if (fields.startsAt) {
+      setValue('startsAt', fields.startsAt, { shouldValidate: true, shouldDirty: true });
+    }
+    if (fields.notes) {
+      const existing = getValues('notes')?.trim();
+      const notes = existing ? `${existing} ${fields.notes}` : fields.notes;
+      setValue('notes', notes.slice(0, 500), { shouldValidate: true, shouldDirty: true });
+    }
+  };
 
   const goToReview = (data: CreateBookingInput) => {
     setServerError(null);
@@ -172,6 +203,7 @@ export function BookingForm({
           </p>
         ) : step === 'details' ? (
           <form onSubmit={handleSubmit(goToReview)} className={styles.form}>
+            {voiceBookingAvailable && <VoiceBooking services={services} onApply={applyVoice} />}
             <div className={styles.field}>
               <label className={styles.label} htmlFor="familySlug">
                 Service type

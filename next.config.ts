@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+const microphone = process.env.VOICE_BOOKING === 'on' ? '(self)' : '()';
+
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Frame-Options', value: 'DENY' },
@@ -7,7 +9,7 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    value: `camera=(), microphone=${microphone}, geolocation=(), payment=(), usb=(), interest-cohort=()`,
   },
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
 ];
