@@ -4,6 +4,7 @@ import { requireSession } from '@/lib/session';
 import { listActiveServices } from '@/lib/data/services';
 import { getRewardsStanding } from '@/lib/data/rewards';
 import { isOnlinePaymentAvailable } from '@/lib/payments/provider';
+import { isVoiceBookingAvailable } from '@/lib/voice-booking';
 import { groupByFamily } from '@/app/features/servicesSection/servicesData';
 import { BookingForm, type FamilyOption, type ServiceOption } from './BookingForm';
 import styles from './book.module.css';
@@ -75,6 +76,7 @@ export default async function BookPage({
       preselectedServiceId={preselected?.id}
       onlinePaymentAvailable={isOnlinePaymentAvailable()}
       pointsBalance={rewards.points}
+      voiceBookingAvailable={isVoiceBookingAvailable()}
     />
   );
 }
