@@ -106,6 +106,9 @@
   "overrides": {
     "@vercel/cli-config": {
       "zod": "4.6.7"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
     }
   }
 }
